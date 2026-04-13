@@ -1,0 +1,47 @@
+# ==============================================================
+# Customer GraphQL Schema
+# ==============================================================
+
+# Represents a customer record from the customer table
+type Customer {
+  id: ID!
+  name: String!
+  email: String!
+}
+
+# Input type for creating a new customer
+input CreateCustomerInput {
+  name: String!
+  email: String!
+}
+
+# Input type for updating an existing customer
+input UpdateCustomerInput {
+  name: String
+  email: String
+}
+
+# ==============================================================
+# Queries — read-only operations
+# ==============================================================
+type Query {
+  # Fetch a single customer by their ID
+  customer(id: ID!): Customer
+
+  # Fetch all customers
+  customers: [Customer!]!
+}
+
+# ==============================================================
+# Mutations — write operations
+# ==============================================================
+type Mutation {
+  # Create a new customer
+  createCustomer(input: CreateCustomerInput!): Customer!
+
+  # Update an existing customer's details
+  updateCustomer(id: ID!, input: UpdateCustomerInput!): Customer
+
+  # Delete a customer by ID — returns true if successful
+  deleteCustomer(id: ID!): Boolean!
+}
